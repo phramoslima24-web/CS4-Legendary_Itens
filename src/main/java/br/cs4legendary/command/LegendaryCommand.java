@@ -5,7 +5,6 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.item.ItemStack;
 
 /** Comando administrativo: /iten CS4:Escudo_Lendario */
@@ -15,7 +14,7 @@ public final class LegendaryCommand {
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
             dispatcher.register(Commands.literal("iten")
-                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 // greedyString: word() não aceita o caractere ':' de "CS4:Nome".
                 .then(Commands.argument("tipo", StringArgumentType.greedyString())
                     .suggests((context, builder) -> {
