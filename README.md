@@ -99,27 +99,48 @@ src/client/java/                 esconde a armadura (Lampião)
 src/main/resources/              definições de itens, traduções, tags
 ```
 
-## Aplicar poderes a qualquer item
+## Comandos para receber os itens lendários
 
-Os poderes agora são aplicados ao item que o jogador estiver segurando na mão principal. Não é necessário obter os itens especiais da aba criativa.
+O mod gera os itens automaticamente com o material, nome, estilo, cor, brilho e componentes definidos. Cada item já recebe sua identificação interna CS4 e os poderes correspondentes; não é necessário aplicar `/iten` depois.
 
-Use os comandos (requer permissão de operador nível 2):
+Todos os comandos exigem permissão de operador nível 2. Para receber o item você mesmo, use, por exemplo:
 
 ```text
-/iten CS4:Escudo_Lendario
-/iten CS4:Lampiao_Lendario
-/iten CS4:Capacete_Lendario_1
-/iten CS4:Capacete_Lendario_2
-/iten CS4:Dragao_Lendario
-/iten CS4:Espada_do_Cacador
-/iten CS4:Tridente_Lendario
-/iten CS4:Pocao_Lendaria
-/iten CS4:Batata_do_Bobo
-/iten CS4:Pena_Lendaria
-/iten CS4:Picareta_Lendaria
-/iten CS4:Bota_Lendaria
+/cs4give escudo
+/cs4give picareta
+/cs4give bota
+/cs4give capacete_1
+/cs4give capacete_2
+/cs4give lampiao
+/cs4give espada
+/cs4give dragao
+/cs4give pocao
+/cs4give pena
+/cs4give batata
+/cs4give tridente
 ```
 
-O comando mantém o tipo e a aparência do item original e grava o poder na própria pilha, de modo que a marca acompanha o item quando ele é movido, guardado ou entregue a outro jogador. Repetir o mesmo comando não duplica os efeitos. O brilho de encantamento é aplicado apenas ao Escudo, à Espada, à Picareta e à Bota.
+Também é possível escolher os jogadores, usando o formato `/cs4give <item> <alvos>`. Exemplo para entregar a todos:
 
-Os poderes que dependem de equipamento continuam exigindo que o item possa ser equipado no respectivo espaço: capacetes no espaço da cabeça e botas no espaço dos pés. O comando não transforma um item comum em uma peça de armadura.
+```text
+/cs4give escudo @a
+/cs4give capacete_1 @a
+```
+
+### Aparência gerada
+
+| Comando | Item vanilla usado | Brilho | Inquebrável |
+|---|---|---:|---:|
+| `escudo` | Escudo normal, sem banner | Sim | Sim |
+| `picareta` | Picareta de ferro | Sim | Sim |
+| `bota` | Botas de diamante | Não | Não |
+| `capacete_1` e `capacete_2` | Capacete de tartaruga | Não | Não |
+| `lampiao` | Lampião das almas | Sim | Sim |
+| `espada` | Espada de ouro | Sim | Sim |
+| `dragao` | Cabeça de dragão | Sim | Sim |
+| `pocao` | Poção arremessável com cor `14824567` | Sim | Sim |
+| `pena` | Pena | Sim | Sim |
+| `batata` | Batata | Sim | Sim |
+| `tridente` | Tridente | Sim | Sim |
+
+Os dois capacetes são visualmente iguais, mas mantêm identificações internas distintas para representar cada gêmeo. Os itens gerados conservam seus poderes ao serem movidos, guardados ou entregues a outro jogador. O comando antigo `/iten CS4:Nome_Do_Item` continua disponível para marcar manualmente um item que você já tenha.

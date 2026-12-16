@@ -11,17 +11,17 @@ public final class LegendaryData {
 
     public enum Type {
         ESCUDO("Escudo_Lendario", true),
-        LAMPIAO("Lampiao_Lendario", false),
+        LAMPIAO("Lampiao_Lendario", true),
         CAPACETE_1("Capacete_Lendario_1", false),
         CAPACETE_2("Capacete_Lendario_2", false),
-        DRAGAO("Dragao_Lendario", false),
+        DRAGAO("Dragao_Lendario", true),
         ESPADA("Espada_do_Cacador", true),
-        TRIDENTE("Tridente_Lendario", false),
-        POCAO("Pocao_Lendaria", false),
-        BATATA("Batata_do_Bobo", false),
-        PENA("Pena_Lendaria", false),
+        TRIDENTE("Tridente_Lendario", true),
+        POCAO("Pocao_Lendaria", true),
+        BATATA("Batata_do_Bobo", true),
+        PENA("Pena_Lendaria", true),
         PICARETA("Picareta_Lendaria", true),
-        BOTA("Bota_Lendaria", true);
+        BOTA("Bota_Lendaria", false);
 
         private final String command;
         private final boolean glint;
