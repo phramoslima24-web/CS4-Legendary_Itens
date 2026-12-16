@@ -13,7 +13,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -50,7 +49,7 @@ public final class Cs4Command {
 	public static void register() {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
 			LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("cs4")
-					.requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER));
+					.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
 
 			powers().forEach((name, legendary) -> root.then(Commands.literal("atributs:" + name)
 					.executes(context -> give(context.getSource(), name, legendary))));
