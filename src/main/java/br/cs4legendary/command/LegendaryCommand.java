@@ -1,6 +1,7 @@
 package br.cs4legendary.command;
 
 import br.cs4legendary.item.LegendaryData;
+import br.cs4legendary.item.LegendaryStacks;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
@@ -9,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
-import net.minecraft.world.item.ItemStack;
 
 /** Comando administrativo: /iten CS4:Escudo_Lendario */
 public final class LegendaryCommand {
@@ -37,14 +37,14 @@ public final class LegendaryCommand {
             return 0;
         }
 
-        ItemStack stack = player.getMainHandItem();
-        if (stack.isEmpty()) {
-            source.sendFailure(Component.literal("Segure um item na mão principal primeiro."));
+        // Exige um espaço livre: assim nada cai no chão (o Dragão dispararia ao cair).
+        if (player.getInventory().getFreeSlot() == -1) {
+            source.sendFailure(Component.literal("Libere um espaço no inventário primeiro."));
             return 0;
         }
 
-        LegendaryData.apply(stack, type);
-        source.sendSuccess(() -> Component.literal("Poder " + type.command() + " aplicado ao item segurado!"), false);
+        player.getInventory().add(LegendaryStacks.create(type));
+        source.sendSuccess(() -> Component.literal("Item " + type.command() + " recebido!"), false);
         return 1;
     }
 }

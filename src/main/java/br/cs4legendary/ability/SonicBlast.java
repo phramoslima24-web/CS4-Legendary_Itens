@@ -12,7 +12,7 @@ import net.minecraft.world.phys.Vec3;
 /** Rajada sônica do Escudo Lendário. Como a do Warden, atravessa paredes. */
 public final class SonicBlast {
 	private static final double RANGE = 15.0;
-	private static final float DAMAGE = 10.0F;
+	private static final float DAMAGE = 20.0F;
 
 	private SonicBlast() {
 	}
