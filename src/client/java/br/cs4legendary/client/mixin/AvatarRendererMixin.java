@@ -1,6 +1,6 @@
 package br.cs4legendary.client.mixin;
 
-import br.cs4legendary.item.LegendaryData;
+import br.cs4legendary.item.ModItems;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.core.component.DataComponents;
@@ -27,8 +27,8 @@ public abstract class AvatarRendererMixin {
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;"
 			+ "Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("TAIL"))
 	private void cs4legendary$hideArmor(Avatar avatar, AvatarRenderState state, float partialTicks, CallbackInfo ci) {
-		boolean lantern = LegendaryData.is(avatar.getMainHandItem(), LegendaryData.Type.LAMPIAO)
-				|| LegendaryData.is(avatar.getOffhandItem(), LegendaryData.Type.LAMPIAO);
+		boolean lantern = avatar.getMainHandItem().getItem() == ModItems.LAMPIAO
+				|| avatar.getOffhandItem().getItem() == ModItems.LAMPIAO;
 
 		if (!lantern || !avatar.isInvisible()) {
 			return;

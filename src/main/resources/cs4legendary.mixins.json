@@ -2,11 +2,6 @@
   "required": true,
   "package": "br.cs4legendary.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": [
-    "ItemEntityMixin",
-    "ItemStackMixin"
-  ],
-  "injectors": {
-    "defaultRequire": 1
-  }
+  "mixins": ["ItemEntityMixin"],
+  "injectors": { "defaultRequire": 1 }
 }
