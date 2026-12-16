@@ -24,6 +24,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.TridentItem;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -49,7 +50,7 @@ public final class ModItems {
 			properties -> new EnchantedLegendaryItem(properties, new EnchantedLegendaryItem.Entry(Enchantments.KNOCKBACK, 10)),
 			base("espada_do_cacador", 2).sword(ToolMaterial.NETHERITE, 3.0F, -2.4F));
 
-	public static final Item TRIDENTE = add("tridente_lendario", TridentItem::new,
+	public static final Item TRIDENTE = add("tridente_lendario", LoyaltyTridentItem::new,
 			base("tridente_lendario", 2)
 					.attributes(TridentItem.createAttributes())
 					.component(DataComponents.TOOL, TridentItem.createToolProperties()));
@@ -101,7 +102,7 @@ public final class ModItems {
 				.add(Attributes.ARMOR_TOUGHNESS, modifier(name + "_resistencia", 3.0), EquipmentSlotGroup.HEAD)
 				.build();
 
-		return base(name, 2).attributes(modifiers).component(DataComponents.EQUIPPABLE, equippable(EquipmentSlot.HEAD, EquipmentAssets.DIAMOND));
+		return base(name, 2).attributes(modifiers).component(DataComponents.EQUIPPABLE, equippable(EquipmentSlot.HEAD, EquipmentAssets.TURTLE_SCUTE));
 	}
 
 	private static Item.Properties boots(String name) {
@@ -110,7 +111,7 @@ public final class ModItems {
 				.add(Attributes.ARMOR_TOUGHNESS, modifier(name + "_resistencia", 3.0), EquipmentSlotGroup.FEET)
 				.build();
 
-		return base(name, 1).attributes(modifiers).component(DataComponents.EQUIPPABLE, equippable(EquipmentSlot.FEET, EquipmentAssets.NETHERITE));
+		return base(name, 1).attributes(modifiers).component(DataComponents.EQUIPPABLE, equippable(EquipmentSlot.FEET, EquipmentAssets.DIAMOND));
 	}
 
 	private static AttributeModifier modifier(String name, double value) {
@@ -129,8 +130,22 @@ public final class ModItems {
 		return item;
 	}
 
+	/** Chave em custom_data que guarda o poder dado pelo comando /cs4. */
+	public static final String POWER_KEY = "cs4_poder";
+
+	/** Id do poder dado pelo comando, ou vazio. */
+	public static String powerOf(ItemStack stack) {
+		return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getStringOr(POWER_KEY, "");
+	}
+
+	/** O item é este lendário, ou recebeu o poder dele pelo comando. */
+	public static boolean is(ItemStack stack, Item legendary) {
+		return stack.getItem() == legendary
+				|| (!stack.isEmpty() && powerOf(stack).equals(BuiltInRegistries.ITEM.getKey(legendary).getPath()));
+	}
+
 	public static boolean isLegendary(ItemStack stack) {
-		return ALL.contains(stack.getItem());
+		return ALL.contains(stack.getItem()) || !powerOf(stack).isEmpty();
 	}
 
 	public static void register() {

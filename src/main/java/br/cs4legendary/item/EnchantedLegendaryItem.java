@@ -29,6 +29,10 @@ public class EnchantedLegendaryItem extends Item {
 
 	@Override
 	public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, @Nullable EquipmentSlot slot) {
+		apply(stack, level, entries);
+	}
+
+	public static void apply(ItemStack stack, ServerLevel level, Entry... entries) {
 		for (Entry entry : entries) {
 			Holder<Enchantment> holder = level.registryAccess()
 					.lookupOrThrow(Registries.ENCHANTMENT)

@@ -28,7 +28,7 @@ public final class TridentFatigue {
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
 			ItemStack weapon = source.getWeaponItem();
 
-			if (!blocked && isTridentHit(source) && weapon != null && weapon.getItem() == ModItems.TRIDENTE) {
+			if (!blocked && isTridentHit(source) && weapon != null && ModItems.is(weapon, ModItems.TRIDENTE)) {
 				entity.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, 200, 2));
 			}
 		});

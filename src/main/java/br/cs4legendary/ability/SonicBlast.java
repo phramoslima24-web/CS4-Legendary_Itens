@@ -12,6 +12,7 @@ import net.minecraft.world.phys.Vec3;
 /** Rajada sônica do Escudo Lendário. Como a do Warden, atravessa paredes. */
 public final class SonicBlast {
 	private static final double RANGE = 15.0;
+	/** 10 = 5 corações. Usa dano mágico: o sônico muda com a dificuldade (6 no Fácil). */
 	private static final float DAMAGE = 10.0F;
 
 	private SonicBlast() {
@@ -32,7 +33,7 @@ public final class SonicBlast {
 				SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 2.0F, 1.0F);
 
 		for (LivingEntity target : AbilityTargets.alongLine(level, player, start, end, 0.75)) {
-			if (target.hurtServer(level, level.damageSources().sonicBoom(player), DAMAGE)) {
+			if (target.hurtServer(level, level.damageSources().indirectMagic(player, player), DAMAGE)) {
 				target.push(direction.x * 1.5, 0.4, direction.z * 1.5);
 
 				// Jogadores controlam o próprio movimento: é preciso avisar o cliente.

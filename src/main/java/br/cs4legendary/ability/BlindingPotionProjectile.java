@@ -47,6 +47,8 @@ public class BlindingPotionProjectile extends ThrowableItemProjectile {
 				SoundEvents.SPLASH_POTION_BREAK, SoundSource.PLAYERS, 1.0F, 0.9F);
 
 		if (getOwner() instanceof ServerPlayer owner) {
+			BlindingCloud.spawn(level, impact, owner);
+
 			for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class,
 					getBoundingBox().inflate(RADIUS), target -> AbilityTargets.canAffect(owner, target))) {
 				if (target.distanceToSqr(impact) <= RADIUS * RADIUS + 1.0) {

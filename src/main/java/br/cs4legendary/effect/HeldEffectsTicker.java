@@ -9,6 +9,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * Efeitos contínuos. Cada efeito dura pouco e é renovado enquanto a condição vale;
@@ -38,22 +39,22 @@ public final class HeldEffectsTicker {
 			keep(player, MobEffects.INVISIBILITY, 0, SHORT, false, false);
 		}
 
-		// Espada: Mau Presságio com partículas, sem ícone na HUD.
+		// Espada: Mau Presságio com partículas e ícone.
 		if (holding(player, ModItems.ESPADA)) {
-			keep(player, MobEffects.BAD_OMEN, 0, LONG, true, false);
+			keep(player, MobEffects.BAD_OMEN, 0, LONG, true, true);
 		}
 
 		if (holding(player, ModItems.PENA)) {
 			keep(player, MobEffects.LEVITATION, 9, SHORT, false, true);
 		}
 
-		Item head = player.getItemBySlot(EquipmentSlot.HEAD).getItem();
+		ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
 
-		if (head == ModItems.CAPACETE_GEMEO_1 || head == ModItems.CAPACETE_GEMEO_2) {
+		if (ModItems.is(head, ModItems.CAPACETE_GEMEO_1) || ModItems.is(head, ModItems.CAPACETE_GEMEO_2)) {
 			keep(player, MobEffects.WATER_BREATHING, 0, LONG, false, false);
 		}
 
-		if (player.getItemBySlot(EquipmentSlot.FEET).getItem() == ModItems.BOTA) {
+		if (ModItems.is(player.getItemBySlot(EquipmentSlot.FEET), ModItems.BOTA)) {
 			keep(player, MobEffects.SPEED, 4, LONG, false, true);
 		}
 
@@ -63,25 +64,25 @@ public final class HeldEffectsTicker {
 	}
 
 	private static boolean holding(ServerPlayer player, Item item) {
-		return player.getMainHandItem().getItem() == item || player.getOffhandItem().getItem() == item;
+		return ModItems.is(player.getMainHandItem(), item) || ModItems.is(player.getOffhandItem(), item);
 	}
 
 	/** Inventário inteiro (com armadura e segunda mão), grade de criação 2x2 ou cursor. */
 	private static boolean carries(ServerPlayer player, Item item) {
 		for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
-			if (player.getInventory().getItem(i).getItem() == item) {
+			if (ModItems.is(player.getInventory().getItem(i), item)) {
 				return true;
 			}
 		}
 
 		// Os espaços 1 a 4 da tela de inventário são a grade de criação.
 		for (int i = 1; i <= 4; i++) {
-			if (player.inventoryMenu.getSlot(i).getItem().getItem() == item) {
+			if (ModItems.is(player.inventoryMenu.getSlot(i).getItem(), item)) {
 				return true;
 			}
 		}
 
-		return player.containerMenu.getCarried().getItem() == item;
+		return ModItems.is(player.containerMenu.getCarried(), item);
 	}
 
 	private static void keep(ServerPlayer player, Holder<MobEffect> effect, int amplifier, int duration,

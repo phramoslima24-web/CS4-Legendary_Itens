@@ -31,7 +31,7 @@ public final class DragonDropHandler {
 				boolean justDropped = item.getAge() == 0;
 				item.setUnlimitedLifetime();
 
-				if (justDropped && item.getItem().getItem() == ModItems.DRAGAO
+				if (justDropped && ModItems.is(item.getItem(), ModItems.DRAGAO)
 						&& item.getOwner() instanceof ServerPlayer player) {
 					PENDING.add(new Drop(player, item));
 				}

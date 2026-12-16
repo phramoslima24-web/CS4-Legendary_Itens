@@ -27,8 +27,8 @@ public abstract class AvatarRendererMixin {
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;"
 			+ "Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("TAIL"))
 	private void cs4legendary$hideArmor(Avatar avatar, AvatarRenderState state, float partialTicks, CallbackInfo ci) {
-		boolean lantern = avatar.getMainHandItem().getItem() == ModItems.LAMPIAO
-				|| avatar.getOffhandItem().getItem() == ModItems.LAMPIAO;
+		boolean lantern = ModItems.is(avatar.getMainHandItem(), ModItems.LAMPIAO)
+				|| ModItems.is(avatar.getOffhandItem(), ModItems.LAMPIAO);
 
 		if (!lantern || !avatar.isInvisible()) {
 			return;
