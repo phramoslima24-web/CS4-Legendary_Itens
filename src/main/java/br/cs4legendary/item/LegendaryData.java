@@ -1,3 +1,4 @@
+
 package br.cs4legendary.item;
 
 import net.minecraft.core.component.DataComponents;
@@ -25,11 +26,24 @@ public final class LegendaryData {
 
         private final String command;
         private final boolean glint;
-        Type(String command, boolean glint) { this.command = command; this.glint = glint; }
-        public String command() { return command; }
-        public boolean glint() { return glint; }
+
+        Type(String command, boolean glint) {
+            this.command = command;
+            this.glint = glint;
+        }
+
+        public String command() {
+            return command;
+        }
+
+        public boolean glint() {
+            return glint;
+        }
+
         public static Type fromCommand(String value) {
-            for (Type type : values()) if (type.command.equals(value)) return type;
+            for (Type type : values()) {
+                if (type.command.equals(value)) return type;
+            }
             return null;
         }
     }
@@ -37,18 +51,34 @@ public final class LegendaryData {
     private LegendaryData() {}
 
     public static void apply(ItemStack stack, Type type) {
-        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putString(COMPONENT_KEY, type.command()));
+        CustomData.update(
+            DataComponents.CUSTOM_DATA,
+            stack,
+            tag -> tag.putString(COMPONENT_KEY, type.command())
+        );
+
         stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, type.glint());
     }
 
     public static Type get(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return null;
+
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         if (data == null) return null;
+
         CompoundTag tag = data.copyTag();
-        return Type.fromCommand(tag.getString(COMPONENT_KEY));
+
+        // Minecraft 26.4: getString retorna Optional<String>.
+        String command = tag.getString(COMPONENT_KEY).orElse("");
+
+        return Type.fromCommand(command);
     }
 
-    public static boolean isLegendary(ItemStack stack) { return get(stack) != null; }
-    public static boolean is(ItemStack stack, Type type) { return get(stack) == type; }
+    public static boolean isLegendary(ItemStack stack) {
+        return get(stack) != null;
+    }
+
+    public static boolean is(ItemStack stack, Type type) {
+        return get(stack) == type;
+    }
 }
