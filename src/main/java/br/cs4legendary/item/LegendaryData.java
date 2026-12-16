@@ -46,7 +46,7 @@ public final class LegendaryData {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         if (data == null) return null;
         CompoundTag tag = data.copyTag();
-        return Type.fromCommand(tag.getString(COMPONENT_KEY));
+        return Type.fromCommand(tag.getStringOr(COMPONENT_KEY, ""));
     }
 
     public static boolean isLegendary(ItemStack stack) { return get(stack) != null; }
