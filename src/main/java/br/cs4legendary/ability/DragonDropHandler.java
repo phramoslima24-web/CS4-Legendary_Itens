@@ -1,6 +1,6 @@
 package br.cs4legendary.ability;
 
-import br.cs4legendary.item.ModItems;
+import br.cs4legendary.item.LegendaryData;
 import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
@@ -25,13 +25,13 @@ public final class DragonDropHandler {
 
 	public static void register() {
 		ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
-			if (entity instanceof ItemEntity item && ModItems.isLegendary(item.getItem())) {
+			if (entity instanceof ItemEntity item && LegendaryData.isLegendary(item.getItem())) {
 				// Ler a idade ANTES de setUnlimitedLifetime(), que a torna negativa. Um item
 				// recém-lançado tem idade 0; um recarregado do disco já está negativo.
 				boolean justDropped = item.getAge() == 0;
 				item.setUnlimitedLifetime();
 
-				if (justDropped && item.getItem().getItem() == ModItems.DRAGAO
+				if (justDropped && LegendaryData.is(item.getItem(), LegendaryData.Type.DRAGAO)
 						&& item.getOwner() instanceof ServerPlayer player) {
 					PENDING.add(new Drop(player, item));
 				}

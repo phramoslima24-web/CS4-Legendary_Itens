@@ -5,6 +5,7 @@ import br.cs4legendary.ability.DragonDropHandler;
 import br.cs4legendary.effect.HeldEffectsTicker;
 import br.cs4legendary.effect.TridentFatigue;
 import br.cs4legendary.item.ModItems;
+import br.cs4legendary.command.LegendaryCommand;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 
@@ -18,6 +19,7 @@ public class CS4LegendaryItems implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModItems.register();
+		LegendaryCommand.register();
 		HeldEffectsTicker.register();
 		TridentFatigue.register();
 		CooldownKeeper.register();

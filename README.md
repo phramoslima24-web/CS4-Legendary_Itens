@@ -98,3 +98,28 @@ src/main/java/br/cs4legendary/   item/ ability/ effect/ mixin/
 src/client/java/                 esconde a armadura (Lampião)
 src/main/resources/              definições de itens, traduções, tags
 ```
+
+## Aplicar poderes a qualquer item
+
+Os poderes agora são aplicados ao item que o jogador estiver segurando na mão principal. Não é necessário obter os itens especiais da aba criativa.
+
+Use os comandos (requer permissão de operador nível 2):
+
+```text
+/iten CS4:Escudo_Lendario
+/iten CS4:Lampiao_Lendario
+/iten CS4:Capacete_Lendario_1
+/iten CS4:Capacete_Lendario_2
+/iten CS4:Dragao_Lendario
+/iten CS4:Espada_do_Cacador
+/iten CS4:Tridente_Lendario
+/iten CS4:Pocao_Lendaria
+/iten CS4:Batata_do_Bobo
+/iten CS4:Pena_Lendaria
+/iten CS4:Picareta_Lendaria
+/iten CS4:Bota_Lendaria
+```
+
+O comando mantém o tipo e a aparência do item original e grava o poder na própria pilha, de modo que a marca acompanha o item quando ele é movido, guardado ou entregue a outro jogador. Repetir o mesmo comando não duplica os efeitos. O brilho de encantamento é aplicado apenas ao Escudo, à Espada, à Picareta e à Bota.
+
+Os poderes que dependem de equipamento continuam exigindo que o item possa ser equipado no respectivo espaço: capacetes no espaço da cabeça e botas no espaço dos pés. O comando não transforma um item comum em uma peça de armadura.

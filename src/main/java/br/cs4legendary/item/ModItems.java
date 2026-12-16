@@ -130,17 +130,12 @@ public final class ModItems {
 	}
 
 	public static boolean isLegendary(ItemStack stack) {
-		return ALL.contains(stack.getItem());
+		return ALL.contains(stack.getItem()) || LegendaryData.isLegendary(stack);
 	}
 
 	public static void register() {
-		CreativeModeTab tab = FabricCreativeModeTab.builder()
-				.title(Component.translatable("itemGroup.cs4legendary"))
-				.icon(() -> new ItemStack(DRAGAO))
-				.displayItems((parameters, output) -> ALL.forEach(output::accept))
-				.build();
-
-		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
-				ResourceKey.create(Registries.CREATIVE_MODE_TAB, CS4LegendaryItems.id("lendarios")), tab);
+		// Os itens registrados antigos ficam apenas como suporte interno para projéteis;
+		// os jogadores agora aplicam os poderes a qualquer ItemStack com /iten.
 	}
+
 }
