@@ -11,17 +11,17 @@ public final class LegendaryData {
 
     public enum Type {
         ESCUDO("Escudo_Lendario", true),
-        LAMPIAO("Lampiao_Lendario", true),
+        LAMPIAO("Lampiao_Lendario", false),
         CAPACETE_1("Capacete_Lendario_1", false),
         CAPACETE_2("Capacete_Lendario_2", false),
-        DRAGAO("Dragao_Lendario", true),
+        DRAGAO("Dragao_Lendario", false),
         ESPADA("Espada_do_Cacador", true),
-        TRIDENTE("Tridente_Lendario", true),
-        POCAO("Pocao_Lendaria", true),
-        BATATA("Batata_do_Bobo", true),
-        PENA("Pena_Lendaria", true),
+        TRIDENTE("Tridente_Lendario", false),
+        POCAO("Pocao_Lendaria", false),
+        BATATA("Batata_do_Bobo", false),
+        PENA("Pena_Lendaria", false),
         PICARETA("Picareta_Lendaria", true),
-        BOTA("Bota_Lendaria", false);
+        BOTA("Bota_Lendaria", true);
 
         private final String command;
         private final boolean glint;
@@ -46,7 +46,7 @@ public final class LegendaryData {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         if (data == null) return null;
         CompoundTag tag = data.copyTag();
-        return Type.fromCommand(tag.getString(COMPONENT_KEY).orElse(""));
+        return Type.fromCommand(tag.getString(COMPONENT_KEY));
     }
 
     public static boolean isLegendary(ItemStack stack) { return get(stack) != null; }
