@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "cs4legendary",
+  "version": "${version}",
+  "name": "CS4 Legendary Items",
+  "description": "Itens lendários inspirados na Creative Squad 4. Projeto de fã, não oficial.",
+  "authors": ["CS4 Legendary Items"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["br.cs4legendary.CS4LegendaryItems"]
+  },
+  "mixins": [
+    "cs4legendary.mixins.json",
+    { "config": "cs4legendary.client.mixins.json", "environment": "client" }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
