@@ -17,7 +17,7 @@ public final class LegendaryCommand {
 
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
-            // Desde o 26.4, requires() precisa de uma verificação do próprio jogo.
+            // requires() usa a verificação de permissão do próprio jogo (Commands.hasPermission).
             LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("iten")
                     .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)));
 

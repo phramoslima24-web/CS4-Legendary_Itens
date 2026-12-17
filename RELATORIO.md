@@ -10,3 +10,14 @@
 - Poção: nuvem no chão por 6 s.
 - Comando `/cs4 atributs:...`.
 
+
+# Portado para Minecraft 26.3
+
+O mod estava configurado para o 26.4 e foi voltado para o **26.3**.
+
+- `gradle.properties`: `minecraft_version=26.3` e `fabric_api_version=0.169.4+26.3`.
+- `fabric.mod.json`: dependência `minecraft` agora é `~26.3`.
+- Comentário enganoso em `LegendaryCommand` corrigido (o formato de `requires(Commands.hasPermission(...))` usado aqui é o do 26.1–26.3).
+- Nenhuma mudança de lógica: o código não usa APIs exclusivas do 26.4 (comandos com argumentos, registros de cliente, fluidos, sons por bloco).
+
+**Ainda não compilado nem testado no jogo.** O primeiro build é o do GitHub Actions.

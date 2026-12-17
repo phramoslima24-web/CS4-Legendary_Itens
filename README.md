@@ -1,6 +1,6 @@
 # CS4 Legendary Items
 
-Mod de fã (não oficial) para **Minecraft Java 26.4** com **Fabric**, inspirado na Creative Squad 4.
+Mod de fã (não oficial) para **Minecraft Java 26.3** com **Fabric**, inspirado na Creative Squad 4.
 
 > **Estado atual:** o código ainda **não foi compilado nem testado no jogo**. O primeiro build é o do GitHub Actions.
 
@@ -8,10 +8,10 @@ Mod de fã (não oficial) para **Minecraft Java 26.4** com **Fabric**, inspirado
 
 | Componente | Versão |
 |---|---|
-| Minecraft | 26.4 |
+| Minecraft | 26.3 |
 | Java | 25 |
 | Fabric Loader | 0.20.1 |
-| Fabric API | 0.169.4+26.4 |
+| Fabric API | 0.169.4+26.3 |
 | Fabric Loom | 1.19-SNAPSHOT |
 | Gradle | 9.8.0 |
 
