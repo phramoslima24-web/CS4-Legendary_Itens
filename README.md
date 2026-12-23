@@ -17,37 +17,19 @@ Mod de fã (não oficial) para **Minecraft Java 26.3** com **Fabric**, inspirado
 
 Para jogar são necessários o Fabric Loader e o **Fabric API**, no servidor e em cada cliente. Nenhum outro mod é usado.
 
-## Itens e habilidades
+## Itens e habilidades (versão 1.3.0, iguais ao plugin)
+- Escudo: rajada de 12 blocos, 10 corações, recarga 5 s.
+- Lampião (qualquer mão): invisibilidade; esconde armadura, élitros, cabeça e itens das duas mãos. O inventário não muda.
+- Gêmeos: +5 corações, respiração aquática e ligação mortal entre quem usa os capacetes.
+- Dragão: bola que deixa nuvem de dano (raio 4, 5 s), recarga 10 s. Soltar com Q também dispara.
+- Poção: nuvem de cegueira (raio 3, 5 s), recarga 3 s.
+- Tridente: Cansaço de Mineração III por 8 s no arremesso, Lealdade III.
+- Espada, Pena e Batata: efeito só na mão principal. Espada tem Repulsão X.
+- Picareta: Eficiência XX e Fortuna X. Bota: Velocidade V.
 
-Todos ficam na aba criativa **Itens Lendários CS4**. Comando: `/give @s cs4legendary:<id>`.
+Diferença do plugin: as nuvens não afetam quem lançou.
 
-| Item (id) | Como funciona |
-|---|---|
-| Escudo Lendário (`escudo_lendario`) | Clique direito: rajada sônica de 15 blocos, 10 de dano (5 corações) em qualquer dificuldade, empurrão, atravessa paredes. Recarga 5 s. Não bloqueia ataques. |
-| Lampião Lendário (`lampiao_lendario`) | Em qualquer mão: invisibilidade sem partículas; a armadura e o Lampião na mão também somem (vistos por outros). Élitros, cabeças, sons e o item na mão continuam visíveis. |
-| Capacete Lendário do Gêmeo I (`capacete_gemeo_1`) | Na cabeça: +5 corações e respiração aquática. Armadura 3. |
-| Capacete Lendário do Gêmeo II (`capacete_gemeo_2`) | Igual ao primeiro, com o mesmo visual. A vida não é compartilhada. |
-| Dragão Lendário (`dragao_lendario`) | Clique direito, ou soltar o item (tecla Q): bafo de 10 blocos na direção da mira, 5 de dano (4 acertos num jogador sem proteção), parado por paredes. Recarga 10 s. Não acerta quem está 1 bloco ou mais abaixo. |
-| Espada do Caçador (`espada_do_cacador`) | Em qualquer mão: Mau Presságio com partículas e ícone. Repulsão X. |
-| Tridente Lendário (`tridente_lendario`) | Golpe ou arremesso aplica Cansaço de Mineração III por 10 s. Lealdade III. |
-| Poção Lendária (`pocao_lendaria`) | Arremessa sem gastar; cega por 8 s num raio de 3 blocos e deixa uma nuvem no chão por 6 s; nunca afeta quem lançou. Recarga 3 s. |
-| Batata do Bobo (`batata_do_bobo`) | Em qualquer lugar do inventário: Lentidão IV. |
-| Pena Lendária (`pena_lendaria`) | Em qualquer mão: Levitação X. |
-| Picareta Lendária (`picareta_lendaria`) | Eficiência XX e Fortuna X. |
-| Bota Lendária (`bota_lendaria`) | Calçada: Velocidade V. |
-
-### Regras gerais
-- A armadura escondida pelo Lampião é calculada em cada cliente: todos os jogadores precisam do mod.
-- Nenhum item tem desgaste.
-- Caídos no chão, só são destruídos por **cacto** ou pelo **void**, e não somem com o tempo. Comandos (`/clear`, `/kill`) e a lixeira do criativo continuam funcionando. Um tridente **arremessado** no void também se perde.
-- Encantamentos são aplicados quando o item entra num inventário.
-- Ao largar um item de efeito contínuo, o efeito acaba em até 2 segundos.
-
-### Escolhas de interpretação (ajuste se quiser)
-- "Lançar no chão" (Dragão) = soltar o item com Q (ou arrastá-lo para fora do inventário).
-- Mau Presságio segue as regras do jogo: perto de vila vira presságio de invasão, e em câmara de desafio, presságio de desafio.
-- Cansaço de Mineração é o efeito vanilla; em mobs, o efeito visível é principalmente ataque mais lento.
-- Dano, alcance e recargas ficam em constantes no topo de cada classe em `ability/` e `item/`.
+Comando: `/cs4 give <item|all> [jogador]` (operador).
 
 ## Visual
 Não há nenhuma imagem no mod. Os arquivos em `assets/cs4legendary/items/` apontam para os modelos do próprio jogo:

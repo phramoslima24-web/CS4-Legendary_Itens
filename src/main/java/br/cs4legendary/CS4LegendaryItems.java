@@ -4,6 +4,7 @@ import br.cs4legendary.ability.BlindingCloud;
 import br.cs4legendary.ability.CooldownKeeper;
 import br.cs4legendary.ability.DragonDropHandler;
 import br.cs4legendary.ability.PowerUse;
+import br.cs4legendary.ability.TwinLink;
 import br.cs4legendary.command.Cs4Command;
 import br.cs4legendary.effect.HeldEffectsTicker;
 import br.cs4legendary.effect.TridentFatigue;
@@ -29,6 +30,7 @@ public class CS4LegendaryItems implements ModInitializer {
 		DragonDropHandler.register();
 		BlindingCloud.register();
 		PowerUse.register();
+		TwinLink.register();
 		Cs4Command.register();
 	}
 }

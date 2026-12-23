@@ -40,12 +40,12 @@ public final class HeldEffectsTicker {
 		}
 
 		// Espada: Mau Presságio com partículas e ícone.
-		if (holding(player, ModItems.ESPADA)) {
-			keep(player, MobEffects.BAD_OMEN, 0, LONG, true, true);
+		if (ModItems.is(player.getMainHandItem(), ModItems.ESPADA)) {
+			keep(player, MobEffects.BAD_OMEN, 0, LONG, false, false);
 		}
 
-		if (holding(player, ModItems.PENA)) {
-			keep(player, MobEffects.LEVITATION, 9, SHORT, false, true);
+		if (ModItems.is(player.getMainHandItem(), ModItems.PENA)) {
+			keep(player, MobEffects.LEVITATION, 9, SHORT, false, false);
 		}
 
 		ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
@@ -55,34 +55,16 @@ public final class HeldEffectsTicker {
 		}
 
 		if (ModItems.is(player.getItemBySlot(EquipmentSlot.FEET), ModItems.BOTA)) {
-			keep(player, MobEffects.SPEED, 4, LONG, false, true);
+			keep(player, MobEffects.SPEED, 4, LONG, false, false);
 		}
 
-		if (carries(player, ModItems.BATATA)) {
-			keep(player, MobEffects.SLOWNESS, 3, LONG, false, true);
+		if (ModItems.is(player.getMainHandItem(), ModItems.BATATA)) {
+			keep(player, MobEffects.SLOWNESS, 3, LONG, false, false);
 		}
 	}
 
 	private static boolean holding(ServerPlayer player, Item item) {
 		return ModItems.is(player.getMainHandItem(), item) || ModItems.is(player.getOffhandItem(), item);
-	}
-
-	/** Inventário inteiro (com armadura e segunda mão), grade de criação 2x2 ou cursor. */
-	private static boolean carries(ServerPlayer player, Item item) {
-		for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
-			if (ModItems.is(player.getInventory().getItem(i), item)) {
-				return true;
-			}
-		}
-
-		// Os espaços 1 a 4 da tela de inventário são a grade de criação.
-		for (int i = 1; i <= 4; i++) {
-			if (ModItems.is(player.inventoryMenu.getSlot(i).getItem(), item)) {
-				return true;
-			}
-		}
-
-		return ModItems.is(player.containerMenu.getCarried(), item);
 	}
 
 	private static void keep(ServerPlayer player, Holder<MobEffect> effect, int amplifier, int duration,

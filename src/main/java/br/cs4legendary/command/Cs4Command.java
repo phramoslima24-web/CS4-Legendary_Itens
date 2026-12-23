@@ -5,10 +5,12 @@ import br.cs4legendary.item.ModItems;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -58,8 +60,44 @@ public final class Cs4Command {
 			powers().forEach((name, legendary) -> root.then(Commands.literal("atributs:" + name)
 					.executes(context -> give(context.getSource(), name, legendary))));
 
+			Map<String, Item> ids = new LinkedHashMap<>();
+			String[] shortNames = {"escudo", "lampiao", "gemeo1", "gemeo2", "dragao", "espada",
+					"tridente", "pocao", "batata", "pena", "picareta", "bota"};
+			int index = 0;
+
+			for (Item item : powers().values()) {
+				ids.put(shortNames[index++], item);
+			}
+
+			LiteralArgumentBuilder<CommandSourceStack> give = Commands.literal("give");
+			ids.forEach((id, item) -> give.then(giveNode(id, List.of(item))));
+			give.then(giveNode("all", List.copyOf(ids.values())));
+			root.then(give);
+
 			dispatcher.register(root);
 		});
+	}
+
+	private static LiteralArgumentBuilder<CommandSourceStack> giveNode(String id, List<Item> items) {
+		return Commands.literal(id)
+				.executes(context -> deliver(context.getSource(), context.getSource().getPlayerOrException(), items))
+				.then(Commands.argument("jogador", EntityArgument.player())
+						.executes(context -> deliver(context.getSource(),
+								EntityArgument.getPlayer(context, "jogador"), items)));
+	}
+
+	private static int deliver(CommandSourceStack source, ServerPlayer target, List<Item> items) {
+		int delivered = 0;
+
+		for (Item item : items) {
+			if (target.getInventory().add(new ItemStack(item))) {
+				delivered++;
+			}
+		}
+
+		int total = delivered;
+		source.sendSuccess(() -> Component.literal(total + " de " + items.size() + " itens entregues."), false);
+		return delivered;
 	}
 
 	private static int give(CommandSourceStack source, String name, Item legendary) throws CommandSyntaxException {

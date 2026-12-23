@@ -36,9 +36,9 @@ import net.minecraft.world.item.equipment.Equippable;
 public final class ModItems {
 	private static final List<Item> ALL = new ArrayList<>();
 
-	public static final Item ESCUDO = add("escudo_lendario", SonicShieldItem::new, base("escudo_lendario", 2));
+	public static final Item ESCUDO = add("escudo_lendario", SonicShieldItem::new, base("escudo_lendario", 3));
 
-	public static final Item LAMPIAO = add("lampiao_lendario", Item::new, base("lampiao_lendario", 2));
+	public static final Item LAMPIAO = add("lampiao_lendario", Item::new, base("lampiao_lendario", 4));
 
 	public static final Item CAPACETE_GEMEO_1 = add("capacete_gemeo_1", Item::new, helmet("capacete_gemeo_1"));
 
@@ -57,9 +57,9 @@ public final class ModItems {
 
 	public static final Item POCAO = add("pocao_lendaria", BlindingPotionItem::new, base("pocao_lendaria", 2));
 
-	public static final Item BATATA = add("batata_do_bobo", Item::new, base("batata_do_bobo", 2));
+	public static final Item BATATA = add("batata_do_bobo", Item::new, base("batata_do_bobo", 1));
 
-	public static final Item PENA = add("pena_lendaria", Item::new, base("pena_lendaria", 2));
+	public static final Item PENA = add("pena_lendaria", Item::new, base("pena_lendaria", 1));
 
 	public static final Item PICARETA = add("picareta_lendaria",
 			properties -> new EnchantedLegendaryItem(properties,
@@ -88,7 +88,7 @@ public final class ModItems {
 			lore.add(Component.translatable("lore.cs4legendary." + name + "." + i).withStyle(ChatFormatting.GRAY));
 		}
 
-		lore.add(Component.translatable("lore.cs4legendary.lendario").withStyle(ChatFormatting.GOLD));
+		lore.add(Component.translatable("lore.cs4legendary.lendario").withStyle(ChatFormatting.DARK_GRAY));
 
 		return new Item.Properties()
 				.stacksTo(1)
@@ -107,7 +107,7 @@ public final class ModItems {
 				.add(Attributes.ARMOR_TOUGHNESS, modifier(name + "_resistencia", 3.0), EquipmentSlotGroup.HEAD)
 				.build();
 
-		return base(name, 2).attributes(modifiers).component(DataComponents.EQUIPPABLE, equippable(EquipmentSlot.HEAD, EquipmentAssets.TURTLE_SCUTE));
+		return base(name, 3).attributes(modifiers).component(DataComponents.EQUIPPABLE, equippable(EquipmentSlot.HEAD, EquipmentAssets.TURTLE_SCUTE));
 	}
 
 	private static Item.Properties boots(String name) {
