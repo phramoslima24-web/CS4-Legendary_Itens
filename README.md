@@ -54,6 +54,9 @@ Não há nenhuma imagem no mod. Os arquivos em `assets/cs4legendary/items/` apon
 escudo, Lampião das Almas, capacete de casco de tartaruga, cabeça do dragão, espada de ouro, picareta de ferro,
 botas de diamante, tridente, poção arremessável, batata e pena.
 
+## Caixa inicial
+Ao entrar em um mundo (novo ou já existente), cada jogador recebe uma vez uma caixa de shulker preta com os 12 itens lendários. Com o inventário cheio, a entrega fica para a próxima entrada.
+
 ## Comando /cs4
 Segure um item (só 1) na mão principal e use, por exemplo, `/cs4 atributs:Escudo_Lendario`.
 O nome e a aparência do item continuam os mesmos. Exige permissão de operador (cheats ligados).

@@ -72,6 +72,11 @@ public final class ModItems {
 	private ModItems() {
 	}
 
+	/** Todos os itens lendários registrados. */
+	public static List<Item> all() {
+		return List.copyOf(ALL);
+	}
+
 	/**
 	 * Propriedades comuns. UNBREAKABLE impede qualquer perda de durabilidade;
 	 * fireResistant impede que o item caído queime.
