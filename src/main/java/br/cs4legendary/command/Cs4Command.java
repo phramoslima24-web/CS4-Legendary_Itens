@@ -1,6 +1,7 @@
 package br.cs4legendary.command;
 
 import br.cs4legendary.item.EnchantedLegendaryItem;
+import br.cs4legendary.item.LegendaryEnchants;
 import br.cs4legendary.item.ModItems;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -134,10 +135,10 @@ public final class Cs4Command {
 
 		if (legendary == ModItems.ESPADA) {
 			copyAttributes(model, stack);
-			EnchantedLegendaryItem.apply(stack, player.level(), new EnchantedLegendaryItem.Entry(Enchantments.KNOCKBACK, 10));
+			EnchantedLegendaryItem.apply(stack, player.level(), LegendaryEnchants.ESPADA);
 		} else if (legendary == ModItems.TRIDENTE) {
 			copyAttributes(model, stack);
-			EnchantedLegendaryItem.apply(stack, player.level(), new EnchantedLegendaryItem.Entry(Enchantments.LOYALTY, 3));
+			EnchantedLegendaryItem.apply(stack, player.level(), LegendaryEnchants.TRIDENTE);
 		} else if (legendary == ModItems.PICARETA) {
 			copyAttributes(model, stack);
 			stack.set(DataComponents.TOOL, model.get(DataComponents.TOOL));
@@ -146,8 +147,10 @@ public final class Cs4Command {
 					new EnchantedLegendaryItem.Entry(Enchantments.FORTUNE, 10));
 		} else if (legendary == ModItems.CAPACETE_GEMEO_1 || legendary == ModItems.CAPACETE_GEMEO_2) {
 			wearable(model, stack, EquipmentSlot.HEAD);
+			EnchantedLegendaryItem.apply(stack, player.level(), LegendaryEnchants.CAPACETE);
 		} else if (legendary == ModItems.BOTA) {
 			wearable(model, stack, EquipmentSlot.FEET);
+			EnchantedLegendaryItem.apply(stack, player.level(), LegendaryEnchants.BOTA);
 		}
 
 		source.sendSuccess(() -> Component.literal("Poder de " + name + " adicionado ao item."), false);

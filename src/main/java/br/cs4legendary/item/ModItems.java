@@ -40,14 +40,16 @@ public final class ModItems {
 
 	public static final Item LAMPIAO = add("lampiao_lendario", Item::new, base("lampiao_lendario", 4));
 
-	public static final Item CAPACETE_GEMEO_1 = add("capacete_gemeo_1", Item::new, helmet("capacete_gemeo_1"));
+	public static final Item CAPACETE_GEMEO_1 = add("capacete_gemeo_1",
+			properties -> new EnchantedLegendaryItem(properties, LegendaryEnchants.CAPACETE), helmet("capacete_gemeo_1"));
 
-	public static final Item CAPACETE_GEMEO_2 = add("capacete_gemeo_2", Item::new, helmet("capacete_gemeo_2"));
+	public static final Item CAPACETE_GEMEO_2 = add("capacete_gemeo_2",
+			properties -> new EnchantedLegendaryItem(properties, LegendaryEnchants.CAPACETE), helmet("capacete_gemeo_2"));
 
 	public static final Item DRAGAO = add("dragao_lendario", DragonItem::new, base("dragao_lendario", 3));
 
 	public static final Item ESPADA = add("espada_do_cacador",
-			properties -> new EnchantedLegendaryItem(properties, new EnchantedLegendaryItem.Entry(Enchantments.KNOCKBACK, 10)),
+			properties -> new EnchantedLegendaryItem(properties, LegendaryEnchants.ESPADA),
 			base("espada_do_cacador", 2).sword(ToolMaterial.NETHERITE, 3.0F, -2.4F));
 
 	public static final Item TRIDENTE = add("tridente_lendario", LoyaltyTridentItem::new,
@@ -67,7 +69,8 @@ public final class ModItems {
 					new EnchantedLegendaryItem.Entry(Enchantments.FORTUNE, 10)),
 			base("picareta_lendaria", 2).pickaxe(ToolMaterial.NETHERITE, 1.0F, -2.8F));
 
-	public static final Item BOTA = add("bota_lendaria", Item::new, boots("bota_lendaria"));
+	public static final Item BOTA = add("bota_lendaria",
+			properties -> new EnchantedLegendaryItem(properties, LegendaryEnchants.BOTA), boots("bota_lendaria"));
 
 	private ModItems() {
 	}
