@@ -35,7 +35,6 @@ public final class SonicBlast {
 		for (LivingEntity target : AbilityTargets.alongLine(level, player, start, end, 1.15)) {
 			if (target.hurtServer(level, level.damageSources().indirectMagic(player, player), DAMAGE)) {
 				target.setDeltaMovement(direction.x * 1.25, 0.35, direction.z * 1.25);
-				target.hurtMarked = true;
 
 				// Jogadores controlam o próprio movimento: é preciso avisar o cliente.
 				if (target instanceof ServerPlayer other) {
